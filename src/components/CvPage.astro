@@ -16,61 +16,53 @@ interface Props {
 
 const { lang } = Astro.props;
 const profile = profileText[lang];
-const featuredProjects = projects.filter((p) => p.featured);
+const cvProjects = projects.slice(0, 4);
 
 const copy =
   lang === 'fr'
     ? {
         title: 'Curriculum Vitae',
         downloadPdf: 'Télécharger le CV (PDF)',
-        printBtn: 'Imprimer',
-        profileHeading: 'Profil & Projet d’études',
-        expHeading: 'Expériences professionnelles',
+        profileHeading: 'Profil et projet d\'études',
         eduHeading: 'Formation',
-        projectsHeading: 'Projets académiques principaux',
+        expHeading: 'Expériences professionnelles',
+        projectsHeading: 'Projets sélectionnés',
         skillsHeading: 'Compétences techniques',
-        langsHeading: 'Langues & Centres d’intérêt',
-        interestsLabel: 'Centres d’intérêt',
+        langsHeading: 'Langues et centres d\'intérêt',
+        interestsLabel: 'Centres d\'intérêt',
         pdfNote: 'Le fichier PDF téléchargeable correspond à la version française complète.',
       }
     : {
         title: 'Curriculum Vitae',
         downloadPdf: 'Download CV (PDF)',
-        printBtn: 'Print',
-        profileHeading: 'Profile & Academic Goals',
-        expHeading: 'Professional Experience',
+        profileHeading: 'Profile and academic goals',
         eduHeading: 'Education',
-        projectsHeading: 'Selected Academic Projects',
-        skillsHeading: 'Technical Skills',
-        langsHeading: 'Languages & Interests',
+        expHeading: 'Professional experience',
+        projectsHeading: 'Selected work',
+        skillsHeading: 'Technical skills',
+        langsHeading: 'Languages and interests',
         interestsLabel: 'Interests',
-        pdfNote: 'Note: the downloadable PDF is currently in French.',
+        pdfNote: 'The downloadable PDF is currently available in French.',
       };
 ---
 
 <div class="cv-topbar">
   <h1>{copy.title}</h1>
-  <div class="cv-actions">
-    <a href={siteConfig.cvPdfPath} download="CV_Adrien_Tritarelli.pdf" class="btn btn-primary">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-        <polyline points="7 10 12 15 17 10"></polyline>
-        <line x1="12" y1="15" x2="12" y2="3"></line>
-      </svg>
-      {copy.downloadPdf}
-    </a>
-    <button type="button" class="btn" onclick="window.print()">
-      {copy.printBtn}
-    </button>
-  </div>
+  <a href={siteConfig.cvPdfPath} download="CV_Adrien_Tritarelli.pdf" class="btn">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+      <polyline points="7 10 12 15 17 10"></polyline>
+      <line x1="12" y1="15" x2="12" y2="3"></line>
+    </svg>
+    {copy.downloadPdf}
+  </a>
 </div>
 
-<p class="muted" style="font-size: 0.84rem; margin-bottom: 1.5rem;">{copy.pdfNote}</p>
+<p class="muted" style="font-size: 0.86rem; margin-bottom: 1.5rem;">{copy.pdfNote}</p>
 
-<section class="callout">
-  <span class="callout-badge">{profile.internshipBadge}</span>
-  <p class="callout-title">{profile.internshipTitle}</p>
-  <p class="callout-desc">{profile.internshipDetails}</p>
+<section class="internship-note" style="margin-top: 0;">
+  <strong>{profile.internshipTitle}</strong>
+  <p>{profile.internshipDetails}</p>
 </section>
 
 <section>
@@ -87,7 +79,7 @@ const copy =
         <span class="entry-date">{edu.period}</span>
       </div>
       <div class="entry-sub">{edu.school[lang]}</div>
-      <p class="muted" style="font-size: 0.9rem; margin: 0;">{edu.details[lang]}</p>
+      <p class="muted" style="font-size: 0.92rem; margin: 0;">{edu.details[lang]}</p>
     </div>
   ))}
 </section>
@@ -97,13 +89,13 @@ const copy =
   {experiences.map((exp) => (
     <div class="entry">
       <div class="entry-head">
-        <span class="entry-title">{exp.company} — {exp.role[lang]}</span>
+        <span class="entry-title">{exp.company} : {exp.role[lang]}</span>
         <span class="entry-date">{exp.period[lang]}</span>
       </div>
       <div class="entry-sub">{exp.location}</div>
-      <p style="font-size: 0.92rem; margin-bottom: 0.45rem;">{exp.summary[lang]}</p>
+      <p style="font-size: 0.94rem; margin-bottom: 0.45rem;">{exp.summary[lang]}</p>
       {exp.bullets[lang].length > 0 && (
-        <ul class="project-bullets">
+        <ul class="plain-list">
           {exp.bullets[lang].map((b) => <li>{b}</li>)}
         </ul>
       )}
@@ -113,13 +105,13 @@ const copy =
 
 <section>
   <h2>{copy.projectsHeading}</h2>
-  {featuredProjects.map((project) => (
+  {cvProjects.map((project) => (
     <div class="entry">
       <div class="entry-head">
         <span class="entry-title">{project.title[lang]}</span>
         <span class="entry-date">{project.context[lang]}</span>
       </div>
-      <p class="muted" style="font-size: 0.9rem; margin: 0.25rem 0 0;">{project.summary[lang]}</p>
+      <p class="muted" style="font-size: 0.92rem; margin: 0.25rem 0 0;">{project.shortSummary[lang]}</p>
     </div>
   ))}
 </section>
@@ -138,15 +130,15 @@ const copy =
 
 <section>
   <h2>{copy.langsHeading}</h2>
-  <div class="lang-grid">
+  <ul class="lang-list">
     {languagesList.map((l) => (
-      <div class="lang-item">
+      <li>
         <strong>{l.name[lang]}</strong>
         <span class="muted">{l.level[lang]}</span>
-      </div>
+      </li>
     ))}
-  </div>
-  <p style="margin-top: 0.9rem; font-size: 0.91rem;">
+  </ul>
+  <p style="margin-top: 1rem; font-size: 0.94rem;">
     <strong>{copy.interestsLabel} :</strong>{' '}
     <span class="muted">{interestsList[lang].join(', ')}</span>
   </p>

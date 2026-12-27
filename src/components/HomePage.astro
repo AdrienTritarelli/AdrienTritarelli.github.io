@@ -1,6 +1,5 @@
 ---
 import { profileText, type Lang } from '../data/profile';
-import { projects, experiences } from '../data/projects';
 
 interface Props {
   lang: Lang;
@@ -8,8 +7,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = profileText[lang];
-const featured = projects.filter((p) => p.featured).slice(0, 3);
-const mainExp = experiences.find((e) => e.primary)!;
 
 const routes =
   lang === 'fr'
@@ -17,63 +14,18 @@ const routes =
     : { projects: '/en/projects/', experience: '/en/experience/', cv: '/en/cv/' };
 ---
 
-<section class="callout" aria-label={t.internshipBadge}>
-  <span class="callout-badge">{t.internshipBadge}</span>
-  <p class="callout-title">{t.internshipTitle}</p>
-  <p class="callout-desc">{t.internshipDetails}</p>
-</section>
-
 <section>
   <h1>{t.aboutHeading}</h1>
   {t.aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
-</section>
 
-<section>
-  <h2>{t.focusHeading}</h2>
-  <div class="focus-grid">
-    {t.focusItems.map((item) => (
-      <div class="focus-card">
-        <h3>{item.title}</h3>
-        <p>{item.desc}</p>
-      </div>
-    ))}
-  </div>
-</section>
-
-<section>
-  <h2>{t.highlightsHeading}</h2>
-
-  <div class="project-card" style="margin-bottom: 1rem;">
-    <div class="project-meta">
-      <span>{lang === 'fr' ? 'Expérience principale' : 'Key Experience'}</span>
-      <span>·</span>
-      <span>{mainExp.period[lang]}</span>
-    </div>
-    <h3>{mainExp.role[lang]} — {mainExp.company}</h3>
-    <p class="muted" style="margin-bottom: 0.65rem;">{mainExp.summary[lang]}</p>
-    <a href={routes.experience} class="repo-link">{t.seeExperience} →</a>
+  <div class="internship-note">
+    <strong>{t.internshipTitle}</strong>
+    <p>{t.internshipDetails}</p>
   </div>
 
-  <div class="secondary-grid">
-    {featured.map((project) => (
-      <div class="secondary-card">
-        <div>
-          <div class="project-meta">
-            <span>{project.context[lang]}</span>
-            {project.status && <span class="status-badge">{project.status[lang]}</span>}
-          </div>
-          <h3>{project.title[lang]}</h3>
-          <p>{project.summary[lang]}</p>
-        </div>
-        <div class="tags">
-          {project.stack.slice(0, 4).map((tech) => <span class="tag">{tech}</span>)}
-        </div>
-      </div>
-    ))}
-  </div>
-
-  <div class="quick-links">
-    <a href={routes.projects} class="btn btn-primary">{t.seeAllProjects} →</a>
-    <a href={routes.cv} class="btn">{t.seeCv}</a>
+  <div class="inline-nav-links">
+    <a href={routes.projects}>{t.seeProjects}</a>
+    <a href={routes.experience}>{t.seeExperience}</a>
+    <a href={routes.cv}>{t.seeCv}</a>
   </div>
 </section>

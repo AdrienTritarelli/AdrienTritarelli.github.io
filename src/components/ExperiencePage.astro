@@ -7,67 +7,47 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const primaryExp = experiences.filter((e) => e.primary);
-const otherExp = experiences.filter((e) => !e.primary);
 
 const copy =
   lang === 'fr'
     ? {
         title: 'Expérience professionnelle',
-        intro: 'Stage en développement logiciel réalisé en 2ᵉ année de BUT Informatique et emploi saisonnier.',
-        internshipHeading: 'Stage en développement logiciel',
-        otherHeading: 'Autre expérience',
-        stackLabel: 'Technologies & pratiques mobilisées',
+        intro: 'Stage en développement logiciel effectué en 2e année de BUT Informatique et emploi saisonnier.',
+        toolsLabel: 'Outils rencontrés',
       }
     : {
         title: 'Professional Experience',
         intro: 'Software engineering internship completed during Year 2 of my degree, plus seasonal work experience.',
-        internshipHeading: 'Software Engineering Internship',
-        otherHeading: 'Other Experience',
-        stackLabel: 'Technologies & Practices',
+        toolsLabel: 'Tools used',
       };
 ---
 
 <h1>{copy.title}</h1>
 <p class="muted">{copy.intro}</p>
 
-<h2>{copy.internshipHeading}</h2>
-{primaryExp.map((exp) => (
-  <article class="project-card">
-    <div class="entry-head">
-      <h3 class="entry-title">{exp.role[lang]} — {exp.company}</h3>
-      <span class="entry-date">{exp.period[lang]}</span>
-    </div>
-    <p class="entry-sub">{exp.location}</p>
-    <p>{exp.summary[lang]}</p>
-
-    {exp.bullets[lang].length > 0 && (
-      <ul class="project-bullets">
-        {exp.bullets[lang].map((b) => <li>{b}</li>)}
-      </ul>
-    )}
-
-    {exp.stack && (
-      <div>
-        <p class="muted" style="font-size: 0.82rem; margin: 0.75rem 0 0.35rem; font-weight: 500;">
-          {copy.stackLabel}
-        </p>
-        <div class="tags" style="margin-top: 0;">
-          {exp.stack.map((tech) => <span class="tag">{tech}</span>)}
-        </div>
+<div>
+  {experiences.map((exp) => (
+    <article class="entry">
+      <div class="entry-head">
+        <h2 class="entry-title" style="border: none; padding: 0; margin: 0;">
+          {exp.role[lang]}, {exp.company}
+        </h2>
+        <span class="entry-date">{exp.period[lang]}</span>
       </div>
-    )}
-  </article>
-))}
+      <p class="entry-sub">{exp.location}</p>
+      <p>{exp.summary[lang]}</p>
 
-<h2>{copy.otherHeading}</h2>
-{otherExp.map((exp) => (
-  <article class="secondary-card">
-    <div class="entry-head">
-      <h3 class="entry-title">{exp.role[lang]} — {exp.company}</h3>
-      <span class="entry-date">{exp.period[lang]}</span>
-    </div>
-    <p class="entry-sub">{exp.location}</p>
-    <p style="margin-bottom: 0;">{exp.summary[lang]}</p>
-  </article>
-))}
+      {exp.bullets[lang].length > 0 && (
+        <ul class="plain-list">
+          {exp.bullets[lang].map((b) => <li>{b}</li>)}
+        </ul>
+      )}
+
+      {exp.tools && exp.tools.length > 0 && (
+        <p class="tools-line">
+          <strong>{copy.toolsLabel} :</strong> {exp.tools.join(', ')}
+        </p>
+      )}
+    </article>
+  ))}
+</div>

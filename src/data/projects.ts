@@ -1,15 +1,18 @@
 import type { Lang } from './profile';
 
+export interface ProjectSection {
+  heading: Record<Lang, string>;
+  paragraphs: Record<Lang, string[]>;
+}
+
 export interface Project {
-  id: string;
-  featured: boolean;
-  status?: Record<Lang, string>;
+  slug: string;
   context: Record<Lang, string>;
   period: string;
   title: Record<Lang, string>;
-  summary: Record<Lang, string>;
-  highlights?: Record<Lang, string[]>;
-  stack: string[];
+  shortSummary: Record<Lang, string>;
+  sections: ProjectSection[];
+  tools: string[];
   githubUrl?: string;
 }
 
@@ -21,7 +24,7 @@ export interface ExperienceItem {
   period: Record<Lang, string>;
   summary: Record<Lang, string>;
   bullets: Record<Lang, string[]>;
-  stack?: string[];
+  tools?: string[];
   primary: boolean;
 }
 
@@ -36,45 +39,45 @@ export const experiences: ExperienceItem[] = [
     company: 'Knowllence',
     location: 'Goux-les-Usiers, Doubs',
     period: {
-      fr: 'Février – Avril 2026 (9 semaines)',
-      en: 'February – April 2026 (9 weeks)',
+      fr: 'Février à avril 2026 (9 semaines)',
+      en: 'February to April 2026 (9 weeks)',
     },
     summary: {
-      fr: 'Participation au développement d’une plateforme interne d’automatisation de tests de non-régression (End-to-End), destinée à améliorer la qualité du logiciel de gestion des risques de Knowllence.',
-      en: 'Contributed to an internal End-to-End regression testing platform designed to improve the software quality of Knowllence’s risk management suite.',
+      fr: 'Participation au développement d\'une plateforme interne d\'automatisation de tests de non-régression (End-to-End), destinée à améliorer la qualité du logiciel de gestion des risques de Knowllence.',
+      en: 'Contributed to an internal end-to-end regression testing platform built to improve the quality of Knowllence\'s risk management software.',
     },
     bullets: {
       fr: [
-        'Refonte du moteur de tests avec Pytest et Playwright pour standardiser la collecte, l’exécution et le suivi des scénarios de test.',
-        'Ajout de captures d’écran, de traces d’exécution et d’une visualisation du navigateur en direct dans l’application web (Django / Vue.js) afin de faciliter le diagnostic des régressions.',
-        'Conception, à partir des retours utilisateurs, d’un moteur d’actions et d’un prototype No-Code permettant de créer des scénarios de test sans programmer.',
-        'Travail en sprints Scrum avec démonstrations régulières devant l’équipe et l’entreprise, puis itérations à partir des retours reçus.',
+        'Refonte du moteur de tests avec Pytest et Playwright pour standardiser la collecte, l\'exécution et le suivi des scénarios de test.',
+        'Ajout de captures, de traces et d\'une visualisation du navigateur en direct pour faciliter le diagnostic des régressions dans l\'application web en Django et Vue.js.',
+        'À partir des divers retours, conception d\'un moteur d\'actions et d\'un prototype No-Code permettant de créer des scénarios sans programmer.',
+        'Travail en sprints Scrum, démonstrations des avancées devant l\'équipe et l\'entreprise, puis améliorations selon les retours reçus.',
       ],
       en: [
-        'Refactored the test execution engine with Pytest and Playwright to standardize test collection, execution, and reporting.',
-        'Implemented screenshots, execution traces, and live browser viewing in the web application (Django / Vue.js) to speed up regression diagnosis.',
-        'Designed an action engine and a No-Code prototype based on stakeholder feedback so non-developers could author test scenarios.',
-        'Worked in Scrum sprints with regular demos to the engineering team and company stakeholders, iterating continuously on feedback.',
+        'Refactored the test execution engine with Pytest and Playwright to standardize how test scenarios are collected, executed, and tracked.',
+        'Added screenshots, execution traces, and live browser viewing in the Django and Vue.js web application to make regressions easier to diagnose.',
+        'Based on team feedback, designed an action engine and a No-Code prototype allowing scenarios to be created without writing code.',
+        'Worked in Scrum sprints with regular demonstrations to the team and company, iterating based on the feedback received.',
       ],
     },
-    stack: ['Python', 'Pytest', 'Playwright', 'Django', 'Vue.js', 'Celery', 'Redis', 'Docker', 'Azure DevOps', 'Scrum'],
+    tools: ['Python', 'Django', 'Vue.js', 'Pytest', 'Playwright', 'Celery', 'Redis', 'Docker', 'Azure DevOps'],
   },
   {
     id: 'mcdonalds',
     primary: false,
     role: {
       fr: 'Équipier polyvalent en cuisine',
-      en: 'Kitchen Crew Member',
+      en: 'Kitchen crew member',
     },
-    company: 'McDonald’s',
+    company: 'McDonald\'s',
     location: 'Pontarlier, Doubs',
     period: {
-      fr: 'Juillet – Août 2024',
-      en: 'July – August 2024',
+      fr: 'Juillet à août 2024',
+      en: 'July to August 2024',
     },
     summary: {
-      fr: 'Emploi saisonnier en environnement à forte cadence : travail d’équipe, autonomie, coordination, réactivité et respect strict des procédures.',
-      en: 'Seasonal job in a fast-paced environment: teamwork, autonomy, coordination, responsiveness, and strict adherence to procedures.',
+      fr: 'Travail en équipe à forte cadence. Compétences mobilisées : autonomie, coordination, réactivité et respect des procédures.',
+      en: 'Fast-paced teamwork relying on autonomy, coordination, responsiveness, and strict adherence to procedures.',
     },
     bullets: {
       fr: [],
@@ -84,176 +87,278 @@ export const experiences: ExperienceItem[] = [
 ];
 
 export const projects: Project[] = [
-  // --- PROJETS PHARES ---
   {
-    id: 'rag-assistant',
-    featured: true,
-    status: { fr: 'En cours (S5 – S6)', en: 'In progress (S5 – S6)' },
-    context: { fr: 'Projet tutoré BUT3 · Équipe', en: 'Capstone Project (Year 3) · Team' },
-    period: '2026 – 2027',
+    slug: 'assistant-rag',
+    context: {
+      fr: 'Projet tutoré BUT3, en équipe (en cours)',
+      en: 'Year 3 capstone project, team (in progress)',
+    },
+    period: '2026 - 2027',
     title: {
       fr: 'Assistant documentaire fondé sur le RAG',
-      en: 'RAG-Based Documentary Assistant',
+      en: 'RAG-based documentary assistant',
     },
-    summary: {
-      fr: 'Projet exploratoire en équipe autour des systèmes Retrieval-Augmented Generation (RAG) : associer recherche documentaire vectorielle et génération par un modèle de langage local, puis mesurer l’impact des paramètres et comparer plusieurs architectures.',
-      en: 'Exploratory team project on Retrieval-Augmented Generation (RAG) systems: combining vector-based document retrieval with local LLM generation, benchmarking parameters, and comparing architectures.',
+    shortSummary: {
+      fr: 'Projet exploratoire en groupe visant à comprendre comment un système RAG associe recherche documentaire et génération par un modèle de langage local. Ce travail est toujours en cours sur les semestres 5 et 6.',
+      en: 'Exploratory group project aimed at understanding how a RAG system combines document retrieval with a local language model. Work is still ongoing across semesters 5 and 6.',
     },
-    highlights: {
-      fr: [
-        'Pipeline d’ingestion documentaire (découpage en segments, calcul d’embeddings et indexation vectorielle avec ChromaDB).',
-        'Recherche Top-K et génération locale via Ollama (qwen3.5:9b) avec traçabilité des passages sources.',
-        'Mise en place d’un journal d’exécutions et d’un jeu de référence pour évaluer et comparer les architectures RAG au semestre 6.',
-      ],
-      en: [
-        'Document ingestion pipeline (text chunking, embedding computation, and vector indexing with ChromaDB).',
-        'Top-K retrieval paired with local LLM inference via Ollama (qwen3.5:9b) with source passage attribution.',
-        'Execution logging and benchmark dataset setup to evaluate and compare multiple RAG architectures in semester 6.',
-      ],
-    },
-    stack: ['Python', 'RAG', 'ChromaDB', 'Ollama', 'LLM', 'YAML'],
+    sections: [
+      {
+        heading: { fr: 'Contexte et objectif', en: 'Context and goal' },
+        paragraphs: {
+          fr: [
+            'Ce projet tutoré de 3e année est réalisé en équipe et s\'étale sur les semestres 5 et 6. Nous en sommes encore à la phase d\'étude et de prototypage.',
+            'L\'objectif est de comprendre concrètement le fonctionnement des systèmes de type RAG (Retrieval-Augmented Generation), qui associent la recherche de passages pertinents dans une base documentaire et la génération d\'une réponse par un modèle de langage.',
+          ],
+          en: [
+            'This third-year capstone project is carried out in a team across semesters 5 and 6. It is currently in its exploratory and prototyping phase.',
+            'The goal is to understand in practice how RAG (Retrieval-Augmented Generation) systems combine retrieving relevant passages from a document collection with generating an answer using a language model.',
+          ],
+        },
+      },
+      {
+        heading: { fr: 'Avancement actuel', en: 'Current progress' },
+        paragraphs: {
+          fr: [
+            'Nous avons commencé par comparer plusieurs architectures RAG et par mettre en place un premier prototype sur des fichiers texte : découpage des documents, indexation vectorielle dans ChromaDB et appels à un modèle local via Ollama.',
+            'La suite du projet au semestre 6 consistera à évaluer les réponses obtenues à partir d\'un jeu de questions de référence et à mesurer l\'influence des différents paramètres.',
+          ],
+          en: [
+            'We started by comparing several RAG architectures and building an initial prototype on text files: splitting documents into chunks, storing embeddings in ChromaDB, and querying a local model through Ollama.',
+            'The next stage in semester 6 will focus on evaluating the generated answers against a reference question set and analyzing how different parameters affect quality.',
+          ],
+        },
+      },
+    ],
+    tools: ['Python', 'ChromaDB', 'Ollama', 'YAML'],
   },
   {
-    id: 'compiler-antlr4',
-    featured: true,
-    context: { fr: 'Projet de Compilation · S5', en: 'Compiler Engineering Project · S5' },
+    slug: 'compilateur-algo',
+    context: {
+      fr: 'Projet de compilation, S5',
+      en: 'Compiler project, S5',
+    },
     period: '2026',
     title: {
-      fr: 'Compilateur complet (Algo → SAlgo)',
-      en: 'Full Compiler Pipeline (Algo → SAlgo)',
+      fr: 'Compilateur pour un langage algorithmique',
+      en: 'Compiler for an algorithmic language',
     },
-    summary: {
-      fr: 'Conception et implémentation d’une chaîne de compilation complète en Java avec ANTLR4, traduisant un langage algorithmique structuré (fonctions, structures de contrôle, variables locales/globales, conversions de types) vers un langage cible exécutable.',
-      en: 'Design and implementation of an end-to-end compiler pipeline in Java with ANTLR4, translating a structured algorithmic language (functions, control flow, scoping, type casts) into an executable target language.',
+    shortSummary: {
+      fr: 'Réalisation en Java avec ANTLR4 d\'une chaîne de compilation complète traduisant un langage algorithmique structuré vers un langage cible exécutable.',
+      en: 'Implementation in Java with ANTLR4 of a compiler pipeline translating a structured algorithmic language into an executable target language.',
     },
-    highlights: {
-      fr: [
-        'Définition de la grammaire (Algo.g4) et construction de l’arbre syntaxique abstrait (AST) via le patron Visiteur.',
-        'Résolution des noms et gestion des environnements de portées (Binder), suivie d’une vérification statique des types (Typechecker) avec remontée d’erreurs localisées.',
-        'Traduction vers le langage intermédiaire .salgo (Translator) et validation sur une suite de programmes de test.',
-      ],
-      en: [
-        'Grammar specification (Algo.g4) and Abstract Syntax Tree (AST) construction using the Visitor pattern.',
-        'Name resolution and lexical scope management (Binder), followed by static type checking (Typechecker) with source-located error reporting.',
-        'Translation to the .salgo target language (Translator) validated against a suite of test programs.',
-      ],
-    },
-    stack: ['Java', 'ANTLR4', 'AST', 'Visitor Pattern', 'Type Checking'],
+    sections: [
+      {
+        heading: { fr: 'Contexte et objectif', en: 'Context and goal' },
+        paragraphs: {
+          fr: [
+            'Dans le cadre du cours de compilation en 3e année, ce projet consistait à construire étape par étape un compilateur capable de prendre en entrée un programme écrit dans un langage algorithmique (variables, fonctions, structures de contrôle, conversions de types) et de le traduire vers un langage cible (SAlgo).',
+          ],
+          en: [
+            'As part of our third-year compiler course, this project involved building step by step a compiler that takes a program written in a structured algorithmic language (variables, functions, control flow, type casts) and translates it into a target language (SAlgo).',
+          ],
+        },
+      },
+      {
+        heading: { fr: 'Étapes réalisées', en: 'Main stages' },
+        paragraphs: {
+          fr: [
+            'La grammaire a été décrite avec ANTLR4 afin de produire un arbre syntaxique, puis transformée en arbre syntaxique abstrait (AST) à l\'aide du patron Visiteur.',
+            'Des passes successives assurent ensuite la résolution des noms et de la portée des variables, la vérification statique des types avec signalement des erreurs localisées, et enfin la traduction vers le code cible testée sur différents exemples.',
+          ],
+          en: [
+            'The grammar was specified with ANTLR4 to parse source programs into a parse tree, which is then converted into an abstract syntax tree (AST) using the Visitor pattern.',
+            'Subsequent passes handle name resolution and lexical scoping, static type checking with location-aware error reporting, and translation into target code validated on several sample programs.',
+          ],
+        },
+      },
+    ],
+    tools: ['Java', 'ANTLR4'],
   },
   {
-    id: 'distributed-map-app',
-    featured: true,
-    context: { fr: 'SAÉ 4.02 · Équipe · S4', en: 'Academic Project (SAÉ 4.02) · Team · S4' },
+    slug: 'application-repartie',
+    context: {
+      fr: 'SAÉ 4.02, en équipe',
+      en: 'Academic team project (SAÉ 4.02)',
+    },
     period: '2026',
     title: {
-      fr: 'Application répartie, accès aux données & cartographie',
-      en: 'Distributed Data Access & Mapping Application',
+      fr: 'Application répartie et cartographie',
+      en: 'Distributed data and mapping application',
     },
-    summary: {
-      fr: 'Application client-serveur développée en équipe pour consulter et cartographier des données ouvertes et restreintes. Un service HTTP en Java répartit les requêtes vers des services proxy et une base de données, relié à une interface cartographique interactive.',
-      en: 'Team-built client-server application to query and map open and restricted datasets. A Java HTTP service dispatches requests across proxy services and a SQL database, paired with an interactive map frontend.',
+    shortSummary: {
+      fr: 'Application client-serveur développée en équipe pour consulter et cartographier des données ouvertes ou restreintes, avec un service HTTP en Java et une interface TypeScript avec Leaflet.',
+      en: 'Team-built client-server application to browse and map open or restricted datasets, combining a Java HTTP service with a TypeScript and Leaflet interface.',
     },
-    highlights: {
-      fr: [
-        'Service HTTP en Java (Maven) orchestrant la répartition des appels vers plusieurs services proxy et l’accès aux données SQL.',
-        'Interface web modulaire en TypeScript (esbuild, Leaflet) structurée par responsabilités (carte, requêtes HTTP, affichage, types).',
-      ],
-      en: [
-        'Java HTTP service (Maven) routing requests across proxy services and a relational database.',
-        'Modular TypeScript frontend (esbuild, Leaflet) cleanly separated into map, HTTP client, UI, and shared type modules.',
-      ],
-    },
-    stack: ['Java', 'Maven', 'HTTP / Proxies', 'TypeScript', 'Leaflet', 'SQL'],
+    sections: [
+      {
+        heading: { fr: 'Principe du projet', en: 'Project overview' },
+        paragraphs: {
+          fr: [
+            'Cette SAÉ de 2e année avait pour but de concevoir une application répartie permettant de consulter et de visualiser sur une carte des données issues de plusieurs sources, dont certaines accessibles de façon restreinte.',
+            'L\'architecture repose sur un service HTTP développé en Java (avec Maven) qui répartit les requêtes vers des services proxy et s\'appuie sur une base de données relationnelle.',
+          ],
+          en: [
+            'This second-year team project focused on designing a distributed application to query and display on an interactive map data coming from multiple sources, including restricted ones.',
+            'The backend relies on a Java HTTP service (built with Maven) that dispatches requests to proxy services and connects to a relational database.',
+          ],
+        },
+      },
+      {
+        heading: { fr: 'Ma contribution', en: 'My contribution' },
+        paragraphs: {
+          fr: [
+            'Au sein de l\'équipe, j\'ai travaillé avec un binôme sur la partie frontend en TypeScript : mise en place des appels HTTP vers le service Java, intégration de la carte interactive avec Leaflet et structuration du code par modules (requêtes, carte, affichage et types).',
+          ],
+          en: [
+            'Within the team, I worked in a pair on the TypeScript frontend: implementing HTTP requests to the Java service, integrating the interactive map with Leaflet, and organizing the code into modules for HTTP calls, mapping, UI, and shared types.',
+          ],
+        },
+      },
+    ],
+    tools: ['Java', 'Maven', 'TypeScript', 'Leaflet', 'SQL'],
   },
   {
-    id: 'onlyfilms-vod',
-    featured: true,
-    context: { fr: 'SAÉ Dev Web · Équipe · S3', en: 'Web Development Project (SAÉ) · Team · S3' },
+    slug: 'onlyfilms',
+    context: {
+      fr: 'SAÉ développement web, en équipe',
+      en: 'Web development team project (SAÉ)',
+    },
     period: '2025',
     title: {
-      fr: 'OnlyFilms — Plateforme web de vidéo à la demande',
-      en: 'OnlyFilms — Video-on-Demand Web Platform',
+      fr: 'OnlyFilms, plateforme de vidéo à la demande',
+      en: 'OnlyFilms, video-on-demand web platform',
     },
-    summary: {
-      fr: 'Plateforme web de vidéo à la demande développée en équipe selon une démarche agile itérative : gestion du catalogue, comptes utilisateurs, authentification, contrôle des accès et sécurité applicative.',
-      en: 'Team-built video-on-demand web platform developed iteratively with agile practices: media catalog, user accounts, authentication, access control, and web security.',
+    shortSummary: {
+      fr: 'Plateforme web de vidéo à la demande réalisée en équipe (PHP, JavaScript, SQL) avec catalogue, comptes utilisateurs, gestion des accès et développement itératif.',
+      en: 'Team-built video-on-demand web platform (PHP, JavaScript, SQL) featuring a catalog, user accounts, access control, and iterative development.',
     },
-    highlights: {
-      fr: [
-        'Architecture PHP (Composer) connectée à une base relationnelle SQL avec gestion des sessions et des droits d’accès.',
-        'Évolution progressive de l’interface, de la logique applicative et du schéma de données au fil des itérations.',
-      ],
-      en: [
-        'PHP backend (Composer) backed by a relational SQL database with session handling and role-based access control.',
-        'Iterative delivery evolving UI, application logic, and database schema across sprints.',
-      ],
-    },
-    stack: ['PHP', 'Composer', 'JavaScript', 'SQL', 'Agile'],
+    sections: [
+      {
+        heading: { fr: 'Contexte et fonctionnalités', en: 'Context and features' },
+        paragraphs: {
+          fr: [
+            'OnlyFilms est une application web réalisée en équipe durant la 2e année de BUT Informatique. Elle propose un catalogue de vidéos, la création et la gestion de comptes utilisateurs ainsi qu\'un contrôle des accès selon les droits.',
+            'Le projet a été mené de manière itérative en suivant une démarche agile, en faisant évoluer conjointement l\'interface, la logique serveur et la base de données au fil des séances.',
+          ],
+          en: [
+            'OnlyFilms is a web application built by a student team during the second year of my degree. It includes a video catalog, user account management, and role-based access control.',
+            'The project was developed iteratively following an agile workflow, updating the interface, server logic, and database schema together across iterations.',
+          ],
+        },
+      },
+    ],
+    tools: ['PHP', 'JavaScript', 'SQL', 'Composer'],
     githubUrl: 'https://github.com/AdrienTritarelli/OnlyFilms',
   },
-
-  // --- AUTRES PROJETS ACADÉMIQUES ---
   {
-    id: 'mbash-system',
-    featured: false,
-    context: { fr: 'SAÉ 3.03 Système · S3', en: 'Systems Project (SAÉ 3.03) · S3' },
-    period: '2025 – 2026',
-    title: {
-      fr: 'Mini-shell mbash & packaging système',
-      en: 'mbash Mini-Shell & System Packaging',
+    slug: 'orchestre-gestuel',
+    context: {
+      fr: 'Projet multimédia, en binôme',
+      en: 'Multimedia pair project',
     },
-    summary: {
-      fr: 'Implémentation en C d’un mini-interpréteur de commandes (mbash) accompagné de scripts d’automatisation de compilation et de création de paquet Debian (.deb) sous Linux.',
-      en: 'C implementation of a lightweight command-line shell (mbash) alongside Bash automation scripts for compilation and Debian (.deb) packaging on Linux.',
-    },
-    stack: ['C', 'Linux', 'Bash', 'Système'],
-    githubUrl: 'https://github.com/AdrienTritarelli/SAE3.03_Systeme__mbash_et_serveur',
-  },
-  {
-    id: 'distributed-raytracing',
-    featured: false,
-    context: { fr: 'Programmation répartie · Équipe · S4', en: 'Distributed Computing · Team · S4' },
     period: '2026',
     title: {
-      fr: 'Raytracing parallèle distribué en Java RMI',
-      en: 'Distributed Parallel Raytracing with Java RMI',
+      fr: 'Orchestre gestuel par webcam',
+      en: 'Webcam gesture orchestra',
     },
-    summary: {
-      fr: 'Parallélisation du rendu d’une scène 3D par découpage de l’image en blocs envoyés en parallèle (threads) à des nœuds de calcul distants via un serveur central Java RMI.',
-      en: 'Parallelized 3D raytracing by splitting scenes into image tiles dispatched concurrently via multithreading to remote compute nodes managed by a central Java RMI server.',
+    shortSummary: {
+      fr: 'Instrument de musique dans le navigateur utilisant la détection des mains de Google MediaPipe et la Web Audio API pour jouer une basse et une mélodie avec les deux mains.',
+      en: 'Browser-based musical instrument using Google MediaPipe hand tracking and the Web Audio API to play bass and melody with both hands.',
     },
-    stack: ['Java', 'Java RMI', 'Multithreading'],
+    sections: [
+      {
+        heading: { fr: 'Présentation', en: 'Overview' },
+        paragraphs: {
+          fr: [
+            'Réalisé en binôme avec Nicolas Claude dans le module Multimédia de 3e année, ce projet transforme la webcam en instrument interactif directement dans le navigateur, sans installation particulière.',
+            'Le pincement entre le pouce et l\'index déclenche une note, et la hauteur de la main fait varier la note dans la gamme de Do majeur. Une main contrôle la basse et l\'autre la mélodie, toutes deux pouvant jouer simultanément.',
+          ],
+          en: [
+            'Built in a pair with Nicolas Claude during our third-year Multimedia course, this project turns a standard webcam into an interactive browser instrument.',
+            'Pinching the thumb and index finger plays a note, while moving the hand up and down changes the pitch across a C major scale. One hand controls the bass and the other controls the melody, and both can play at the same time.',
+          ],
+        },
+      },
+      {
+        heading: { fr: 'Principes techniques', en: 'Implementation notes' },
+        paragraphs: {
+          fr: [
+            'La détection des gestes s\'appuie sur Google MediaPipe avec une normalisation de la distance pouce-index et un double seuil pour éviter les déclenchements parasites. La position des mains est lissée pour stabiliser la hauteur des notes, et le son est synthétisé en temps réel avec la Web Audio API.',
+          ],
+          en: [
+            'Gesture detection uses Google MediaPipe with normalized thumb-to-index distance and hysteresis thresholds to avoid accidental triggers. Hand height is smoothed to keep notes stable, and sound is generated in real time with the Web Audio API.',
+          ],
+        },
+      },
+    ],
+    tools: ['JavaScript', 'Google MediaPipe', 'Web Audio API'],
+    githubUrl: 'https://github.com/AdrienTritarelli/orchestre-gestuel',
+  },
+  {
+    slug: 'raytracing-rmi',
+    context: {
+      fr: 'Programmation répartie, en équipe',
+      en: 'Distributed programming team project',
+    },
+    period: '2026',
+    title: {
+      fr: 'Raytracing distribué en Java RMI',
+      en: 'Distributed raytracing with Java RMI',
+    },
+    shortSummary: {
+      fr: 'Parallélisation du rendu d\'une image 3D en découpant la scène en blocs calculés simultanément par des noeuds distants coordonnés par un serveur central Java RMI.',
+      en: 'Parallel 3D rendering achieved by splitting an image into tiles computed concurrently by remote nodes coordinated by a central Java RMI server.',
+    },
+    sections: [
+      {
+        heading: { fr: 'Objectif et fonctionnement', en: 'Goal and architecture' },
+        paragraphs: {
+          fr: [
+            'Ce projet de groupe avait pour objectif d\'accélérer le rendu par lancer de rayons (raytracing) en répartissant les calculs sur plusieurs machines.',
+            'Le client découpe l\'image en blocs, demande des noeuds de calcul disponibles à un serveur central enregistré dans l\'annuaire RMI, puis lance un thread par bloc pour envoyer les calculs en parallèle et assembler l\'image finale au fur et à mesure.',
+          ],
+          en: [
+            'The goal of this group project was to speed up raytracing by distributing the workload across multiple machines.',
+            'The client splits the image into tiles, requests available compute nodes from a central server registered in the RMI registry, and spawns one thread per tile to compute and display the partial images concurrently.',
+          ],
+        },
+      },
+    ],
+    tools: ['Java', 'Java RMI', 'Threads'],
     githubUrl: 'https://github.com/IanisPocachard/Projet_Raytracing',
   },
   {
-    id: 'biome-detection',
-    featured: false,
-    context: { fr: 'SAÉ IA & Image · Équipe · S4', en: 'AI & Image Processing (SAÉ) · Team · S4' },
+    slug: 'detection-biomes',
+    context: {
+      fr: 'SAÉ en équipe, S4',
+      en: 'Academic team project (SAÉ), S4',
+    },
     period: '2026',
     title: {
-      fr: 'Détection de biomes par clustering',
-      en: 'Planetary Biome Detection via Clustering',
+      fr: 'Détection de biomes sur images de planètes',
+      en: 'Biome detection on planetary images',
     },
-    summary: {
-      fr: 'Application Java de traitement d’images (flou, extraction de régions) et de clustering permettant d’identifier automatiquement différents biomes (désert, glacier, prairie, océan…) sur des images de planètes.',
-      en: 'Java image processing and clustering application that segments and classifies planetary surface biomes (desert, glacier, grassland, ocean, etc.).',
+    shortSummary: {
+      fr: 'Application Java réalisée en équipe appliquant du traitement d\'image et du clustering pour repérer différentes zones (désert, prairie, glacier, océan) sur des images de planètes.',
+      en: 'Team-built Java application using image processing and clustering to identify regions (desert, grassland, glacier, ocean) on planetary images.',
     },
-    stack: ['Java', 'Clustering', 'Traitement d’image'],
+    sections: [
+      {
+        heading: { fr: 'Présentation', en: 'Overview' },
+        paragraphs: {
+          fr: [
+            'Réalisé en groupe de quatre en 2e année, ce projet applique des méthodes de prétraitement d\'image (flou, découpage en régions) et un algorithme de clustering pour regrouper les zones visuellement proches et associer un biome à chacune.',
+            'Les résultats sont produits sous forme d\'images annotées par biome afin de visualiser la répartition des régions détectées.',
+          ],
+          en: [
+            'Completed in a team of four during my second year, this project combines basic image preprocessing (blurring, region extraction) with clustering to group visually similar areas and label each region with a biome.',
+            'The output consists of separate images highlighting each detected biome across the planet surface.',
+          ],
+        },
+      },
+    ],
+    tools: ['Java'],
     githubUrl: 'https://github.com/AdrienTritarelli/SAE_detection_biome',
-  },
-  {
-    id: 'gesture-orchestra',
-    featured: false,
-    context: { fr: 'Multimédia · Binôme · S5', en: 'Multimedia · Pair Project · S5' },
-    period: '2026',
-    title: {
-      fr: 'Orchestre gestuel — Synthétiseur par webcam',
-      en: 'Gesture Orchestra — Webcam Synthesizer',
-    },
-    summary: {
-      fr: 'Instrument polyphonique dans le navigateur combinant Google MediaPipe (suivi des deux mains et détection normalisée du pincement pouce-index) et Web Audio API pour jouer basse et mélodie en temps réel.',
-      en: 'Browser-based polyphonic instrument combining Google MediaPipe hand tracking (normalized pinch detection and smoothing) with the Web Audio API to play bass and melody in real time.',
-    },
-    stack: ['JavaScript', 'Google MediaPipe', 'Web Audio API'],
   },
 ];

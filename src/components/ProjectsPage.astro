@@ -7,30 +7,27 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const featuredProjects = projects.filter((p) => p.featured);
-const otherProjects = projects.filter((p) => !p.featured);
+const detailBase = lang === 'fr' ? '/projets/' : '/en/projects/';
 
 const copy =
   lang === 'fr'
     ? {
-        title: 'Projets académiques',
+        title: 'Projets sélectionnés',
         intro:
-          'Sélection de projets réalisés au cours de mon BUT Informatique à l’IUT Nancy-Charlemagne (projets tutorés, SAÉ et projets de module, majoritairement en équipe).',
-        featuredHeading: 'Projets principaux',
-        otherHeading: 'Autres réalisations académiques',
-        viewCode: 'Code sur GitHub',
-        expNote: 'Pour le projet réalisé en entreprise lors de mon stage chez Knowllence, voir la page',
+          'Une sélection de projets réalisés au cours de mon BUT Informatique à l\'IUT Nancy-Charlemagne (projets tutorés, SAÉ et projets de module, majoritairement en équipe). Cliquez sur un projet pour lire une présentation plus détaillée.',
+        readMore: 'Lire la présentation',
+        github: 'GitHub',
+        expNote: 'Pour la plateforme développée lors de mon stage chez Knowllence, voir la page',
         expLink: 'Expérience',
         expHref: '/experience/',
       }
     : {
-        title: 'Academic Projects',
+        title: 'Selected Work',
         intro:
-          'A selection of projects completed during my Computer Science degree at IUT Nancy-Charlemagne (capstone project, SAÉ team projects, and coursework).',
-        featuredHeading: 'Selected Projects',
-        otherHeading: 'Additional Academic Projects',
-        viewCode: 'Code on GitHub',
-        expNote: 'For the internal testing platform built during my internship at Knowllence, see the',
+          'A selection of academic projects completed during my Computer Science degree at IUT Nancy-Charlemagne (capstone project, team SAÉ projects, and coursework). Click any project to read a more detailed overview.',
+        readMore: 'Read overview',
+        github: 'GitHub',
+        expNote: 'For the platform built during my internship at Knowllence, see the',
         expLink: 'Experience page',
         expHref: '/en/experience/',
       };
@@ -41,62 +38,21 @@ const copy =
   {copy.intro} {copy.expNote} <a href={copy.expHref}>{copy.expLink}</a>.
 </p>
 
-<h2>{copy.featuredHeading}</h2>
 <div class="project-list">
-  {featuredProjects.map((project) => (
-    <article class="project-card">
-      <div class="project-header">
-        <div>
-          <div class="project-meta">
-            <span>{project.context[lang]}</span>
-            <span>·</span>
-            <span>{project.period}</span>
-            {project.status && <span class="status-badge">{project.status[lang]}</span>}
-          </div>
-          <h3>{project.title[lang]}</h3>
-        </div>
+  {projects.map((project) => (
+    <article class="project-row">
+      <div class="project-row-meta">
+        {project.context[lang]} ({project.period})
+      </div>
+      <h2 class="project-row-title" style="border: none; padding: 0; margin: 0 0 0.45rem;">
+        <a href={`${detailBase}${project.slug}/`}>{project.title[lang]}</a>
+      </h2>
+      <p>{project.shortSummary[lang]}</p>
+      <div class="project-row-links">
+        <a href={`${detailBase}${project.slug}/`}>{copy.readMore}</a>
         {project.githubUrl && (
-          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="repo-link">
-            {copy.viewCode} ↗
-          </a>
-        )}
-      </div>
-
-      <p>{project.summary[lang]}</p>
-
-      {project.highlights && project.highlights[lang].length > 0 && (
-        <ul class="project-bullets">
-          {project.highlights[lang].map((bullet) => <li>{bullet}</li>)}
-        </ul>
-      )}
-
-      <div class="tags">
-        {project.stack.map((tech) => <span class="tag">{tech}</span>)}
-      </div>
-    </article>
-  ))}
-</div>
-
-<h2>{copy.otherHeading}</h2>
-<div class="secondary-grid">
-  {otherProjects.map((project) => (
-    <article class="secondary-card">
-      <div>
-        <div class="project-meta">
-          <span>{project.context[lang]}</span>
-          <span>·</span>
-          <span>{project.period}</span>
-        </div>
-        <h3>{project.title[lang]}</h3>
-        <p>{project.summary[lang]}</p>
-      </div>
-      <div>
-        <div class="tags" style="margin-bottom: 0.55rem;">
-          {project.stack.map((tech) => <span class="tag">{tech}</span>)}
-        </div>
-        {project.githubUrl && (
-          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="repo-link">
-            {copy.viewCode} ↗
+          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+            {copy.github}
           </a>
         )}
       </div>

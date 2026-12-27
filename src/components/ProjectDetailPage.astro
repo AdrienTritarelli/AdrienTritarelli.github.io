@@ -1,0 +1,50 @@
+---
+import type { Lang } from '../data/profile';
+import type { Project } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+
+const { lang, project } = Astro.props;
+
+const copy =
+  lang === 'fr'
+    ? {
+        backLabel: 'Retour aux projets sélectionnés',
+        backHref: '/projets/',
+        githubLabel: 'Voir le dépôt sur GitHub',
+        toolsLabel: 'Outils utilisés',
+      }
+    : {
+        backLabel: 'Back to selected work',
+        backHref: '/en/projects/',
+        githubLabel: 'View repository on GitHub',
+        toolsLabel: 'Tools used',
+      };
+---
+
+<a href={copy.backHref} class="back-link">&larr; {copy.backLabel}</a>
+
+<h1>{project.title[lang]}</h1>
+<p class="detail-meta">{project.context[lang]} ({project.period})</p>
+
+{project.githubUrl && (
+  <div class="detail-actions">
+    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="btn">
+      {copy.githubLabel}
+    </a>
+  </div>
+)}
+
+{project.sections.map((section) => (
+  <section class="detail-section">
+    <h2>{section.heading[lang]}</h2>
+    {section.paragraphs[lang].map((p) => <p>{p}</p>)}
+  </section>
+))}
+
+<p class="detail-tools">
+  <strong>{copy.toolsLabel} :</strong> {project.tools.join(', ')}
+</p>
