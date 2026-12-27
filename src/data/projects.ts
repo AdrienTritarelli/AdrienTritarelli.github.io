@@ -99,20 +99,18 @@ export const projects: Project[] = [
       en: 'RAG-based documentary assistant',
     },
     shortSummary: {
-      fr: 'Projet exploratoire en groupe visant à comprendre comment un système RAG associe recherche documentaire et génération par un modèle de langage local. Ce travail est toujours en cours sur les semestres 5 et 6.',
-      en: 'Exploratory group project aimed at understanding how a RAG system combines document retrieval with a local language model. Work is still ongoing across semesters 5 and 6.',
+      fr: 'Projet tutoré en équipe dont l\'objectif est de comparer l\'influence des différents paramètres d\'un système RAG. Pour le moment, seul un premier prototype fonctionnel (PoC) a été mis en place pour valider la chaîne technique.',
+      en: 'Team capstone project whose goal is to compare the impact of different parameters in a RAG system. So far, only an initial working prototype (PoC) has been built to validate the pipeline.',
     },
     sections: [
       {
         heading: { fr: 'Contexte et objectif', en: 'Context and goal' },
         paragraphs: {
           fr: [
-            'Ce projet tutoré de 3e année est réalisé en équipe et s\'étale sur les semestres 5 et 6. Nous en sommes encore à la phase d\'étude et de prototypage.',
-            'L\'objectif est de comprendre concrètement le fonctionnement des systèmes de type RAG (Retrieval-Augmented Generation), qui associent la recherche de passages pertinents dans une base documentaire et la génération d\'une réponse par un modèle de langage.',
+            'Ce projet tutoré de 3e année est réalisé en équipe sur les semestres 5 et 6. Son objectif principal est d\'étudier le fonctionnement des systèmes de type RAG (Retrieval-Augmented Generation) et de comparer expérimentalement l\'influence de leurs différents paramètres : taille et chevauchement des extraits, modèle d\'embeddings, nombre de passages récupérés (top-k), prompt utilisé et modèle de langage local, sur un corpus fictif maîtrisé.',
           ],
           en: [
-            'This third-year capstone project is carried out in a team across semesters 5 and 6. It is currently in its exploratory and prototyping phase.',
-            'The goal is to understand in practice how RAG (Retrieval-Augmented Generation) systems combine retrieving relevant passages from a document collection with generating an answer using a language model.',
+            'This third-year capstone project is carried out in a team across semesters 5 and 6. Its main goal is to understand how RAG (Retrieval-Augmented Generation) systems work and to experimentally compare the impact of key parameters: chunk size and overlap, embedding model, number of retrieved passages (top-k), prompt wording, and local language model, using a controlled fictional corpus.',
           ],
         },
       },
@@ -120,12 +118,12 @@ export const projects: Project[] = [
         heading: { fr: 'Avancement actuel', en: 'Current progress' },
         paragraphs: {
           fr: [
-            'Nous avons commencé par comparer plusieurs architectures RAG et par mettre en place un premier prototype sur des fichiers texte : découpage des documents, indexation vectorielle dans ChromaDB et appels à un modèle local via Ollama.',
-            'La suite du projet au semestre 6 consistera à évaluer les réponses obtenues à partir d\'un jeu de questions de référence et à mesurer l\'influence des différents paramètres.',
+            'La phase de comparaison des paramètres n\'a pas encore commencé. Jusqu\'ici, nous avons uniquement mis en place un premier prototype fonctionnel (PoC) sur des fichiers texte pour vérifier que l\'ensemble fonctionne de bout en bout : fichier de configuration centralisé (config.yaml), découpage et indexation vectorielle dans ChromaDB, appels à un modèle local via Ollama et journalisation des exécutions.',
+            'Les véritables tests comparatifs et l\'évaluation des réponses sur un jeu de questions de référence auront lieu dans la suite du projet au semestre 6.',
           ],
           en: [
-            'We started by comparing several RAG architectures and building an initial prototype on text files: splitting documents into chunks, storing embeddings in ChromaDB, and querying a local model through Ollama.',
-            'The next stage in semester 6 will focus on evaluating the generated answers against a reference question set and analyzing how different parameters affect quality.',
+            'The parameter comparison phase has not started yet. So far, we have only set up an initial working prototype (PoC) on text files to verify that the end-to-end pipeline is feasible: a centralized configuration file (config.yaml), document chunking and vector indexing in ChromaDB, local inference through Ollama, and execution logging.',
+            'Actual comparative experiments and answer evaluation against a reference question set will take place during the next phase in semester 6.',
           ],
         },
       },
