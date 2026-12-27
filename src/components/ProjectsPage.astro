@@ -1,0 +1,105 @@
+---
+import type { Lang } from '../data/profile';
+import { projects } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const featuredProjects = projects.filter((p) => p.featured);
+const otherProjects = projects.filter((p) => !p.featured);
+
+const copy =
+  lang === 'fr'
+    ? {
+        title: 'Projets académiques',
+        intro:
+          'Sélection de projets réalisés au cours de mon BUT Informatique à l’IUT Nancy-Charlemagne (projets tutorés, SAÉ et projets de module, majoritairement en équipe).',
+        featuredHeading: 'Projets principaux',
+        otherHeading: 'Autres réalisations académiques',
+        viewCode: 'Code sur GitHub',
+        expNote: 'Pour le projet réalisé en entreprise lors de mon stage chez Knowllence, voir la page',
+        expLink: 'Expérience',
+        expHref: '/experience/',
+      }
+    : {
+        title: 'Academic Projects',
+        intro:
+          'A selection of projects completed during my Computer Science degree at IUT Nancy-Charlemagne (capstone project, SAÉ team projects, and coursework).',
+        featuredHeading: 'Selected Projects',
+        otherHeading: 'Additional Academic Projects',
+        viewCode: 'Code on GitHub',
+        expNote: 'For the internal testing platform built during my internship at Knowllence, see the',
+        expLink: 'Experience page',
+        expHref: '/en/experience/',
+      };
+---
+
+<h1>{copy.title}</h1>
+<p class="muted">
+  {copy.intro} {copy.expNote} <a href={copy.expHref}>{copy.expLink}</a>.
+</p>
+
+<h2>{copy.featuredHeading}</h2>
+<div class="project-list">
+  {featuredProjects.map((project) => (
+    <article class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-meta">
+            <span>{project.context[lang]}</span>
+            <span>·</span>
+            <span>{project.period}</span>
+            {project.status && <span class="status-badge">{project.status[lang]}</span>}
+          </div>
+          <h3>{project.title[lang]}</h3>
+        </div>
+        {project.githubUrl && (
+          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="repo-link">
+            {copy.viewCode} ↗
+          </a>
+        )}
+      </div>
+
+      <p>{project.summary[lang]}</p>
+
+      {project.highlights && project.highlights[lang].length > 0 && (
+        <ul class="project-bullets">
+          {project.highlights[lang].map((bullet) => <li>{bullet}</li>)}
+        </ul>
+      )}
+
+      <div class="tags">
+        {project.stack.map((tech) => <span class="tag">{tech}</span>)}
+      </div>
+    </article>
+  ))}
+</div>
+
+<h2>{copy.otherHeading}</h2>
+<div class="secondary-grid">
+  {otherProjects.map((project) => (
+    <article class="secondary-card">
+      <div>
+        <div class="project-meta">
+          <span>{project.context[lang]}</span>
+          <span>·</span>
+          <span>{project.period}</span>
+        </div>
+        <h3>{project.title[lang]}</h3>
+        <p>{project.summary[lang]}</p>
+      </div>
+      <div>
+        <div class="tags" style="margin-bottom: 0.55rem;">
+          {project.stack.map((tech) => <span class="tag">{tech}</span>)}
+        </div>
+        {project.githubUrl && (
+          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="repo-link">
+            {copy.viewCode} ↗
+          </a>
+        )}
+      </div>
+    </article>
+  ))}
+</div>
