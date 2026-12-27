@@ -327,7 +327,7 @@ export const projects: Project[] = [
       },
     ],
     tools: ['Java', 'Java RMI', 'Threads'],
-    githubUrl: 'https://github.com/AdrienTritarelli/raytracing-distribue-rmi',
+    githubUrl: 'https://github.com/AdrienTritarelli/raytracing-java-rmi',
   },
   {
     slug: 'detection-biomes',
@@ -393,6 +393,6 @@ export const projects: Project[] = [
       },
     ],
     tools: ['C', 'Bash', 'Linux'],
-    githubUrl: 'https://github.com/AdrienTritarelli/SAE3.03_Systeme__mbash_et_serveur',
+    githubUrl: 'https://github.com/AdrienTritarelli/mini-shell-mbash',
   },
 ];

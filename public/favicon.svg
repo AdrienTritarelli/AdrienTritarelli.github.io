@@ -1,14 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <style>
-    .stroke-main { stroke: #1c1c1a; }
-    .stroke-accent { stroke: #25523e; }
+    .cap-top { fill: #2b2e2c; }
+    .cap-side { fill: #454946; }
+    .tassel { stroke: #25523e; }
+    .tassel-ball { fill: #25523e; }
     @media (prefers-color-scheme: dark) {
-      .stroke-main { stroke: #e8e7e3; }
-      .stroke-accent { stroke: #7cb89a; }
+      .cap-top { fill: #e3e1da; }
+      .cap-side { fill: #b8b6ae; }
+      .tassel { stroke: #7cb89a; }
+      .tassel-ball { fill: #7cb89a; }
     }
   </style>
-  <path class="stroke-main" d="M14 2.5H6.5A2 2 0 0 0 4.5 4.5v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8L14 2.5Z" stroke-width="1.8" stroke-linejoin="round"/>
-  <path class="stroke-main" d="M14 2.5V8h5.5" stroke-width="1.8" stroke-linejoin="round"/>
-  <line class="stroke-accent" x1="8" y1="12" x2="16" y2="12" stroke-width="1.8" stroke-linecap="round"/>
-  <line class="stroke-main" x1="8" y1="15.5" x2="14" y2="15.5" stroke-width="1.8" stroke-linecap="round"/>
+  <path class="cap-side" d="M8 14.8v5.1c0 1.9 3.6 3.6 8 3.6s8-1.7 8-3.6v-5.1L16 18.6l-8-3.8z"/>
+  <polygon class="cap-top" points="16,5.5 2.5,12 16,18.2 29.5,12"/>
+  <path class="tassel" d="M16 12l8.5 3.6v6.2" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="tassel-ball" cx="24.5" cy="23.2" r="2"/>
 </svg>
