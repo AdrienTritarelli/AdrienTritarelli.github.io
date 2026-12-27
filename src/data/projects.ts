@@ -208,15 +208,16 @@ export const projects: Project[] = [
         heading: { fr: 'Ma contribution', en: 'My contribution' },
         paragraphs: {
           fr: [
-            'Au sein de l\'équipe, j\'ai travaillé avec un binôme sur la partie frontend en TypeScript : mise en place des appels HTTP vers le service Java, intégration de la carte interactive avec Leaflet et structuration du code par modules (requêtes, carte, affichage et types).',
+            'Au sein de l\'équipe, je me suis occupé de la partie frontend en TypeScript ainsi que de la communication avec le backend depuis le navigateur : appels HTTP sécurisés vers le service Java et ses services proxy, gestion des réponses et des erreurs pour les données ouvertes et restreintes, intégration de la carte interactive avec Leaflet et structuration du code par modules (requêtes, carte, affichage et types).',
           ],
           en: [
-            'Within the team, I worked in a pair on the TypeScript frontend: implementing HTTP requests to the Java service, integrating the interactive map with Leaflet, and organizing the code into modules for HTTP calls, mapping, UI, and shared types.',
+            'Within the team, I handled the TypeScript frontend and communication with the backend from the browser: secure HTTP calls to the Java service and its proxy services, response and error handling for open and restricted data, integration of the interactive Leaflet map, and modular code organization for requests, mapping, UI, and shared types.',
           ],
         },
       },
     ],
     tools: ['Java', 'Maven', 'TypeScript', 'Leaflet', 'SQL'],
+    githubUrl: 'https://github.com/AdrienTritarelli/cartographie-repartie',
   },
   {
     slug: 'onlyfilms',
@@ -360,5 +361,38 @@ export const projects: Project[] = [
     ],
     tools: ['Java'],
     githubUrl: 'https://github.com/AdrienTritarelli/SAE_detection_biome',
+  },
+  {
+    slug: 'mbash-systeme',
+    context: {
+      fr: 'SAÉ 3.03 Système, S3',
+      en: 'Systems project (SAÉ 3.03), S3',
+    },
+    period: '2025 - 2026',
+    title: {
+      fr: 'Mini-shell mbash et packaging Debian',
+      en: 'mbash mini-shell and Debian packaging',
+    },
+    shortSummary: {
+      fr: 'Projet système de 2e année autour de l\'implémentation d\'un mini-interpréteur de commandes en C et de scripts Bash pour la compilation et le packaging Debian sous Linux.',
+      en: 'Second-year systems project exploring a minimal command-line shell in C alongside Bash scripts for compilation and Debian packaging on Linux.',
+    },
+    sections: [
+      {
+        heading: { fr: 'Contexte et contenu', en: 'Context and scope' },
+        paragraphs: {
+          fr: [
+            'Réalisé dans le cadre de la SAÉ Système en 2e année de BUT Informatique, ce projet m\'a permis de découvrir de manière concrète le fonctionnement d\'un interpréteur de commandes sous Linux et les bases du packaging logiciel.',
+            'Le dépôt rassemble le code source du mini-shell mbash en C ainsi que des scripts Bash automatisant la compilation et la génération d\'un paquet Debian (.deb). Ce langage reste une notion découverte en cours que je n\'utilise pas au quotidien.',
+          ],
+          en: [
+            'Completed as part of the second-year Systems project (SAÉ 3.03), this coursework gave me a practical introduction to how a Linux command-line shell works and how software packages are built.',
+            'The repository includes the C source code of the mbash mini-shell along with Bash scripts automating compilation and Debian (.deb) packaging. C remains a language I explored during coursework rather than one I use regularly.',
+          ],
+        },
+      },
+    ],
+    tools: ['C', 'Bash', 'Linux'],
+    githubUrl: 'https://github.com/AdrienTritarelli/SAE3.03_Systeme__mbash_et_serveur',
   },
 ];

@@ -12,21 +12,22 @@ const copy =
   lang === 'fr'
     ? {
         title: 'Expérience professionnelle',
-        intro: 'Stage en développement logiciel effectué en 2e année de BUT Informatique et emploi saisonnier.',
-        toolsLabel: 'Outils rencontrés',
+        intro: 'Stage en développement logiciel effectué en 2e année de BUT Informatique.',
+        toolsLabel: 'Technologies utilisées',
       }
     : {
         title: 'Professional Experience',
-        intro: 'Software engineering internship completed during Year 2 of my degree, plus seasonal work experience.',
-        toolsLabel: 'Tools used',
+        intro: 'Software engineering internship completed during the second year of my Computer Science degree.',
+        toolsLabel: 'Technologies used',
       };
+const displayedExperiences = experiences.filter((exp) => exp.primary);
 ---
 
 <h1>{copy.title}</h1>
 <p class="muted">{copy.intro}</p>
 
 <div>
-  {experiences.map((exp) => (
+  {displayedExperiences.map((exp) => (
     <article class="entry">
       <div class="entry-head">
         <h2 class="entry-title" style="border: none; padding: 0; margin: 0;">
