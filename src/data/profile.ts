@@ -58,7 +58,7 @@ export const profileText: Record<
     aboutParagraphs: [
       'Je suis étudiant en 3e année de BUT Informatique à l\'IUT Nancy-Charlemagne (Université de Lorraine), en parcours Réalisation d\'Applications : Ingénierie Logicielle (RA-IL).',
       'J\'ai choisi ce parcours pour approfondir mes connaissances en conception logicielle et en informatique théorique (mathématiques, algorithmique, compilation, initiation à l\'IA), dans la perspective d\'une poursuite d\'études.',
-      'Après mon BUT, j\'aimerais intégrer une école d\'ingénieurs afin de me former à la science des données et à la cybersécurité, deux domaines qui m\'intéressent mais que je souhaite encore découvrir et étudier en profondeur.',
+      'Après mon BUT, j\'aimerais intégrer une école d\'ingénieurs afin de me former à la science des données ou à la cybersécurité, deux domaines qui m\'intéressent mais que je souhaite encore découvrir et étudier en profondeur.',
     ],
     seeProjects: 'Projets sélectionnés',
     seeExperience: 'Expérience',
@@ -78,7 +78,7 @@ export const profileText: Record<
     aboutParagraphs: [
       'I am a third-year Computer Science student (B.U.T. Informatique) at IUT Nancy-Charlemagne, University of Lorraine, in the Software Engineering track (RA-IL).',
       'I chose this track to build stronger foundations in software design and theoretical computer science (mathematics, algorithms, compilers, introductory AI), with the goal of continuing into an engineering degree.',
-      'After graduating, I would like to join a French engineering school to study data science and cybersecurity, two fields that interest me and that I am eager to learn in depth.',
+      'After graduating, I would like to join a French engineering school to study data science or cybersecurity, two fields that interest me and that I am eager to learn in depth.',
     ],
     seeProjects: 'Selected work',
     seeExperience: 'Experience',
