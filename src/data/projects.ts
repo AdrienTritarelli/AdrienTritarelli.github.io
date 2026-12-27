@@ -327,7 +327,7 @@ export const projects: Project[] = [
       },
     ],
     tools: ['Java', 'Java RMI', 'Threads'],
-    githubUrl: 'https://github.com/IanisPocachard/Projet_Raytracing',
+    githubUrl: 'https://github.com/AdrienTritarelli/raytracing-distribue-rmi',
   },
   {
     slug: 'detection-biomes',

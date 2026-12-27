@@ -1,6 +1,8 @@
 # AdrienTritarelli.github.io
 
-Site personnel et CV en ligne (FR / EN) construit avec [Astro](https://astro.build/) et déployé automatiquement sur GitHub Pages via GitHub Actions.
+Site personnel et CV en ligne (FR / EN) : https://adrientritarelli.github.io/
+
+Construit avec [Astro](https://astro.build/) et déployé automatiquement sur GitHub Pages via GitHub Actions.
 
 ## Modifier le contenu
 
