@@ -99,18 +99,20 @@ export const projects: Project[] = [
       en: 'RAG-based documentary assistant',
     },
     shortSummary: {
-      fr: 'Projet tutoré en équipe dont l\'objectif est de comparer l\'influence des différents paramètres d\'un système RAG. Pour le moment, seul un premier prototype fonctionnel (PoC) a été mis en place pour valider la chaîne technique.',
-      en: 'Team capstone project whose goal is to compare the impact of different parameters in a RAG system. So far, only an initial working prototype (PoC) has been built to validate the pipeline.',
+      fr: 'Projet tutoré en équipe dont l\'objectif est de concevoir un assistant documentaire combinant recherche documentaire (RAG) et modèle de langage local pour produire des réponses synthétiques fiables, puis de comparer l\'influence des différents paramètres. Pour l\'instant, seul un premier prototype (PoC) a été mis en place.',
+      en: 'Team capstone project focused on building a documentary assistant that combines retrieval (RAG) with a local language model to produce concise, grounded answers, then comparing how different parameters affect quality. So far, only an initial prototype (PoC) has been built.',
     },
     sections: [
       {
-        heading: { fr: 'Contexte et objectif', en: 'Context and goal' },
+        heading: { fr: 'Principe et objectif', en: 'Concept and goal' },
         paragraphs: {
           fr: [
-            'Ce projet tutoré de 3e année est réalisé en équipe sur les semestres 5 et 6. Son objectif principal est d\'étudier le fonctionnement des systèmes de type RAG (Retrieval-Augmented Generation) et de comparer expérimentalement l\'influence de leurs différents paramètres : taille et chevauchement des extraits, modèle d\'embeddings, nombre de passages récupérés (top-k), prompt utilisé et modèle de langage local, sur un corpus fictif maîtrisé.',
+            'Ce projet tutoré de 3e année est réalisé en équipe sur les semestres 5 et 6. L\'idée est d\'associer une recherche documentaire (RAG) à un modèle de langage local (LLM) : les passages pertinents extraits des documents sont transmis au modèle, qui s\'appuie uniquement dessus pour formuler une réponse claire et synthétique tout en limitant les hallucinations.',
+            'Le véritable objectif du projet est d\'évaluer et de comparer l\'influence des différents paramètres (découpage des textes, recherche, consignes données au modèle, choix du modèle) sur la qualité des réponses obtenues.',
           ],
           en: [
-            'This third-year capstone project is carried out in a team across semesters 5 and 6. Its main goal is to understand how RAG (Retrieval-Augmented Generation) systems work and to experimentally compare the impact of key parameters: chunk size and overlap, embedding model, number of retrieved passages (top-k), prompt wording, and local language model, using a controlled fictional corpus.',
+            'This third-year capstone project is carried out in a team across semesters 5 and 6. The idea is to pair document retrieval (RAG) with a local language model (LLM): relevant passages retrieved from the documents are passed to the model, which uses them to generate a clear, concise answer grounded in sources while limiting hallucinations.',
+            'The main goal of the project is to evaluate and compare how different settings (text chunking, retrieval, prompting, and model choice) affect answer quality.',
           ],
         },
       },
@@ -118,17 +120,17 @@ export const projects: Project[] = [
         heading: { fr: 'Avancement actuel', en: 'Current progress' },
         paragraphs: {
           fr: [
-            'La phase de comparaison des paramètres n\'a pas encore commencé. Jusqu\'ici, nous avons uniquement mis en place un premier prototype fonctionnel (PoC) sur des fichiers texte pour vérifier que l\'ensemble fonctionne de bout en bout : fichier de configuration centralisé (config.yaml), découpage et indexation vectorielle dans ChromaDB, appels à un modèle local via Ollama et journalisation des exécutions.',
-            'Les véritables tests comparatifs et l\'évaluation des réponses sur un jeu de questions de référence auront lieu dans la suite du projet au semestre 6.',
+            'La phase de comparaison des paramètres n\'a pas encore commencé. Pour l\'instant, nous avons uniquement mis en place un premier prototype fonctionnel (PoC) sur des fichiers texte afin de vérifier la faisabilité de la chaîne complète, entre recherche dans la base documentaire (ChromaDB) et génération locale via Ollama.',
+            'Les tests comparatifs et l\'évaluation des réponses sur un jeu de questions de référence sont prévus pour la suite au semestre 6.',
           ],
           en: [
-            'The parameter comparison phase has not started yet. So far, we have only set up an initial working prototype (PoC) on text files to verify that the end-to-end pipeline is feasible: a centralized configuration file (config.yaml), document chunking and vector indexing in ChromaDB, local inference through Ollama, and execution logging.',
-            'Actual comparative experiments and answer evaluation against a reference question set will take place during the next phase in semester 6.',
+            'The parameter comparison phase has not started yet. So far, we have only built an initial working prototype (PoC) on text files to verify that the full workflow works end to end, from vector search in ChromaDB to local generation with Ollama.',
+            'Comparative experiments and evaluation against a reference set of questions are planned for semester 6.',
           ],
         },
       },
     ],
-    tools: ['Python', 'ChromaDB', 'Ollama', 'YAML'],
+    tools: ['Python', 'ChromaDB', 'Ollama'],
   },
   {
     slug: 'compilateur-algo',
